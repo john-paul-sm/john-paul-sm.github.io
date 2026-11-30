@@ -157,6 +157,36 @@ h2 {
 .one img.visible {
   visibility: visible;
 }
+
+.one img {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  #projects table, #projects tbody, #projects tr, #projects td,
+  #experience table, #experience tbody, #experience tr, #experience td {
+    display: block;
+    width: auto !important;
+    box-sizing: border-box;
+  }
+  #projects td, #experience td {
+    padding: 8px 16px !important;
+  }
+  #projects tr, #experience tr {
+    margin-bottom: 12px;
+  }
+  .one img {
+    width: 100%;
+    max-width: 260px;
+    height: auto !important;
+  }
+  .name {
+    font-size: 26px;
+  }
+  .tabs a {
+    font-size: 18px;
+  }
+}
     </style>
   </head>
 
