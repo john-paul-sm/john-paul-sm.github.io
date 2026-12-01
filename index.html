@@ -80,7 +80,7 @@ html {
 }
 
 .sub {
-  margin: 4px 0 0;
+  margin: 20px 0 0;
   font-size: 14px;
   font-weight: normal;
   font-family: 'Lato', Verdana, Helvetica, sans-serif;
@@ -242,11 +242,11 @@ h2 {
                   <a href="#about" id="tab-about">About</a> &nbsp;&nbsp;/&nbsp;&nbsp;
                   <a href="#projects" id="tab-projects">Portfolio</a> &nbsp;&nbsp;/&nbsp;&nbsp;
                   <a href="#experience" id="tab-experience">Experience</a> &nbsp;&nbsp;/&nbsp;&nbsp;
-                  <a href="#education" id="tab-education">Education</a>
+                  <a href="#misc" id="tab-misc">Misc</a>
                 </h2>
-                <p class="sub" id="sub-projects" style="display:none">(&nbsp;<a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="dd">Digital Design &amp; Verification</a> &nbsp;/&nbsp; <a href="#" data-filter="emb">Embedded</a>&nbsp;)</p>
-                <p class="sub" id="sub-experience" style="display:none">(&nbsp;<a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="eng">Engineering</a> &nbsp;/&nbsp; <a href="#" data-filter="teach">Teaching</a>&nbsp;)</p>
-                <p class="sub" id="sub-education" style="display:none">(&nbsp;<a href="#" data-filter="all" class="active">All</a>&nbsp;)</p>
+                <p class="sub" id="sub-projects" style="display:none"><a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="dd">Digital Design &amp; Verification</a> &nbsp;/&nbsp; <a href="#" data-filter="emb">Embedded</a></p>
+                <p class="sub" id="sub-experience" style="display:none"><a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="eng">Engineering</a> &nbsp;/&nbsp; <a href="#" data-filter="teach">Teaching</a></p>
+                <p class="sub" id="sub-misc" style="display:none"><a href="#" data-filter="inv" class="active">Involvement</a> &nbsp;/&nbsp; <a href="#" data-filter="course">Coursework</a> &nbsp;/&nbsp; <a href="#" data-filter="skills">Skills</a></p>
               </td>
             </tr>
           </tbody></table>
@@ -397,18 +397,65 @@ h2 {
             </tbody></table>
           </div>
 
-          <div class="tab" id="education" style="display:none">
-            <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-                <td style="padding:16px 16px 8px;width:100%;vertical-align:top">
-                  <span class="papertitle">Case Western Reserve University</span>
-                  <br>
-                  B.S. Electrical Engineering &amp; Computer Engineering
-                  <p></p>
-                  <p>Case School of Engineering, Cleveland, Ohio.</p>
-                </td>
-              </tr>
-            </tbody></table>
+          <div class="tab" id="misc" style="display:none">
+            <div data-cat="inv">
+              <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+                <tr>
+                  <td style="padding:16px;width:36%;vertical-align:top">
+                    <div class="one" style="height:auto"></div>
+                  </td>
+                  <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
+                    <span class="papertitle">Treasurer</span>
+                    <br>
+                    CWRU CHIPS
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:16px;width:36%;vertical-align:top">
+                    <div class="one" style="height:auto">
+                      <img class="visible" src='images/asicwru-logo.png' width="260" style="height:auto">
+                    </div>
+                  </td>
+                  <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
+                    <span class="papertitle">Co-founder / President</span>
+                    <br>
+                    ASICWRU
+                  </td>
+                </tr>
+              </tbody></table>
+            </div>
+
+            <div data-cat="course" style="padding:16px">
+              <p><strong>Spring 2027</strong></p>
+              <ul>
+                <li>WRIT 213: Introduction to Technical Communication</li>
+                <li>ECSE 233: Introduction to Data Structures</li>
+                <li>ECSE 317: Computer Design - FPGAs</li>
+                <li>ECSE 386: Quantum Computing, Information, and Devices</li>
+                <li>ECSE 395: Junior Engineering Design Seminar</li>
+              </ul>
+              <p><strong>Fall 2026</strong></p>
+              <ul>
+                <li>CSDS 236: The C/C++ Programming Language</li>
+                <li>ECSE 301: Digital Logic Laboratory</li>
+                <li>ECSE 302: Discrete Mathematics</li>
+                <li>ECSE 318: VLSI/CAD</li>
+                <li>ENGR 399: Impact of Engineering on Society</li>
+                <li>ECSE 600: Next-Generation Computing: Low Power Design and Alternative Paradigms</li>
+              </ul>
+              <p><strong>Spring 2025</strong></p>
+              <ul>
+                <li>ECSE 132: Programming in Java</li>
+                <li>ECSE 309: Electromagnetic Fields I</li>
+                <li>ECSE 314: Computer Architecture</li>
+                <li>ECSE 315: Digital Systems Design</li>
+              </ul>
+            </div>
+
+            <div data-cat="skills" style="padding:16px">
+              <p>Nothing here yet.</p>
+            </div>
           </div>
 
           <!-- Project read-up pages: shown at #project/<id> -->
@@ -465,8 +512,8 @@ h2 {
       </tr>
     </tbody></table>
   <script>
-    var TABS = ['about', 'projects', 'experience', 'education'];
-    var filters = { projects: 'all', experience: 'all', education: 'all' };
+    var TABS = ['about', 'projects', 'experience', 'misc'];
+    var filters = { projects: 'all', experience: 'all', misc: 'inv' };
 
     function applyFilter(tab) {
       var f = filters[tab];
@@ -474,7 +521,7 @@ h2 {
       var items = root.querySelectorAll('[data-cat]');
       var shown = 0;
       Array.prototype.forEach.call(items, function (el) {
-        var row = el.closest('tr');
+        var row = el.closest('tr') || el;
         var on = (f === 'all' || el.getAttribute('data-cat') === f);
         row.style.display = on ? '' : 'none';
         if (on) shown++;
