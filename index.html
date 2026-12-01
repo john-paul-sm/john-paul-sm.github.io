@@ -251,7 +251,7 @@ h2 {
             <tr style="padding:0px">
               <td style="padding:2.5%;width:100%;vertical-align:middle">
                 <p class="name" style="text-align: center;">
-                  John Paul Magbitang
+                  John Paul S. Magbitang
                 </p>
               </td>
             </tr>
@@ -278,7 +278,10 @@ h2 {
               <tr>
                 <td style="padding:16px;width:100%;vertical-align:middle">
                   <p>
-                    I'm an Electrical Engineering &amp; Computer Engineering junior student at CWRU strongly interested in the end-to-end chip design process, especially RTL design and verification. I'm currently working with Gourav Datta's research group as an undergraduate researcher on near-sensor computing.
+                    I'm an Electrical Engineering &amp; Computer Engineering junior student at CWRU strongly interested in the end-to-end chip design process, especially RTL design and verification. I'm currently working with Gourav Datta's research group as an undergraduate researcher on near-sensor computing. Please take a look around my portfolio to learn more about my projects and learning journey!
+                  </p>
+                  <p>
+                    Contact me at <strong id="copy-email" title="Copy email" role="button" tabindex="0" style="cursor:pointer">johnpaul.magbitang@case.edu</strong>
                   </p>
                   <p>
                     <a href="mailto:johnpaul.magbitang@case.edu">Email</a> &nbsp;/&nbsp;
@@ -552,10 +555,6 @@ h2 {
       </tr>
     </tbody></table>
 
-    <p class="contact" style="text-align:center;margin:32px 0">
-      Contact me at <a href="#" id="copy-email" title="Click to copy"><strong>johnpaul.magbitang@case.edu</strong></a>
-      <span id="copy-note" style="display:none"> &ndash; copied!</span>
-    </p>
   <script>
     var TABS = ['about', 'projects', 'experience', 'misc'];
     var filters = { projects: 'all', experience: 'all', misc: 'inv' };
@@ -615,14 +614,10 @@ h2 {
       });
     });
 
-    document.getElementById('copy-email').addEventListener('click', function (e) {
+    function copyEmail(e) {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       var text = 'johnpaul.magbitang@case.edu';
-      var note = document.getElementById('copy-note');
-      function done() {
-        note.style.display = '';
-        setTimeout(function () { note.style.display = 'none'; }, 2000);
-      }
       function fallback() {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -630,15 +625,18 @@ h2 {
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); done(); } catch (err) {}
+        try { document.execCommand('copy'); } catch (err) {}
         document.body.removeChild(ta);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
+        navigator.clipboard.writeText(text).catch(fallback);
       } else {
         fallback();
       }
-    });
+    }
+    var emailEl = document.getElementById('copy-email');
+    emailEl.addEventListener('click', copyEmail);
+    emailEl.addEventListener('keydown', copyEmail);
 
     window.addEventListener('hashchange', showTab);
     showTab();
