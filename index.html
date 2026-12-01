@@ -278,7 +278,7 @@ h2 {
               <tr>
                 <td style="padding:16px;width:100%;vertical-align:middle">
                   <p>
-                    I'm an Electrical Engineering &amp; Computer Engineering student at CWRU strongly interested in the end-to-end chip design process, especially RTL design and verification. I'm currently working with Gourav Datta's research group as an undergraduate researcher on near-sensor computing.
+                    I'm an Electrical Engineering &amp; Computer Engineering junior student at CWRU strongly interested in the end-to-end chip design process, especially RTL design and verification. I'm currently working with Gourav Datta's research group as an undergraduate researcher on near-sensor computing.
                   </p>
                   <p>
                     <a href="mailto:johnpaul.magbitang@case.edu">Email</a> &nbsp;/&nbsp;
@@ -390,13 +390,13 @@ h2 {
                   </div>
                 </td>
                 <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                  <span class="papertitle" data-cat="teach">Teaching Assistant: Embedded Systems Design and Laboratory</span>
+                  <span class="papertitle" data-cat="teach">Laboratory Teaching Assistant</span>
                   <br>
                   Case School of Engineering
                   <br>
                   <em>08/2026 - 12/2026</em>
                   <p></p>
-                  <p>As a TA for ECSE 303: Embedded Systems Design and Laboratory, my responsibilities include assisting over 40 students across 2 sections in completing their labs such as debugging circuits and C programs, as well as reviewing lab reports and grading project demonstrations. </p>
+                  <p>As a TA for <strong>ECSE 303: Embedded Systems Design and Laboratory</strong>, my responsibilities include assisting over 40 students across 2 sections in completing their labs such as debugging circuits and C programs, as well as reviewing lab reports and grading project demonstrations. </p>
                 </td>
               </tr>
 
@@ -551,6 +551,11 @@ h2 {
         </td>
       </tr>
     </tbody></table>
+
+    <p class="contact" style="text-align:center;margin:32px 0">
+      Contact me at <a href="#" id="copy-email" title="Click to copy"><strong>johnpaul.magbitang@case.edu</strong></a>
+      <span id="copy-note" style="display:none"> &ndash; copied!</span>
+    </p>
   <script>
     var TABS = ['about', 'projects', 'experience', 'misc'];
     var filters = { projects: 'all', experience: 'all', misc: 'inv' };
@@ -608,6 +613,31 @@ h2 {
         filters[tab] = a.getAttribute('data-filter');
         applyFilter(tab);
       });
+    });
+
+    document.getElementById('copy-email').addEventListener('click', function (e) {
+      e.preventDefault();
+      var text = 'johnpaul.magbitang@case.edu';
+      var note = document.getElementById('copy-note');
+      function done() {
+        note.style.display = '';
+        setTimeout(function () { note.style.display = 'none'; }, 2000);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
     });
 
     window.addEventListener('hashchange', showTab);
