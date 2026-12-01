@@ -190,7 +190,29 @@ h2 {
   visibility: visible;
 }
 
+/* Every portfolio and experience image gets the same 4:3 frame, so rows line up. */
+#projects .one img,
+#experience .one img {
+  display: block;
+  width: 260px;
+  height: 195px !important;
+  object-fit: contain;
+}
+
+#projects .one img[style*="cover"],
+#experience .one img[style*="cover"] {
+  object-fit: cover;
+}
+
 @media (max-width: 600px) {
+  #projects .one img,
+  #experience .one img {
+    width: 100%;
+    max-width: 260px;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+
   #projects table, #projects tbody, #projects tr, #projects td,
   #experience table, #experience tbody, #experience tr, #experience td {
     display: block;
