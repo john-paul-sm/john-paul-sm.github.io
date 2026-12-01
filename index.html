@@ -75,7 +75,41 @@
 
 html {
   overflow-y: scroll;
-  scrollbar-gutter: stable;
+  /* reserve the gutter on both sides so the page stays centred on the window */
+  scrollbar-gutter: stable both-edges;
+}
+
+.sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: normal;
+  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+}
+
+.sub a {
+  font-size: 14px;
+}
+
+.sub a.active {
+  font-weight: 700;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.detail img {
+  max-width: 100%;
+  height: auto;
+}
+
+.detail p {
+  line-height: 1.5;
+}
+
+.empty {
+  padding: 16px;
 }
 
 a {
@@ -206,9 +240,13 @@ h2 {
               <td style="padding:16px;width:100%;vertical-align:middle">
                 <h2 class="tabs">
                   <a href="#about" id="tab-about">About</a> &nbsp;&nbsp;/&nbsp;&nbsp;
-                  <a href="#projects" id="tab-projects">Projects</a> &nbsp;&nbsp;/&nbsp;&nbsp;
-                  <a href="#experience" id="tab-experience">Experience</a>
+                  <a href="#projects" id="tab-projects">Portfolio</a> &nbsp;&nbsp;/&nbsp;&nbsp;
+                  <a href="#experience" id="tab-experience">Experience</a> &nbsp;&nbsp;/&nbsp;&nbsp;
+                  <a href="#education" id="tab-education">Education</a>
                 </h2>
+                <p class="sub" id="sub-projects" style="display:none">(&nbsp;<a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="dd">Digital Design &amp; Verification</a> &nbsp;/&nbsp; <a href="#" data-filter="emb">Embedded</a>&nbsp;)</p>
+                <p class="sub" id="sub-experience" style="display:none">(&nbsp;<a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="eng">Engineering</a> &nbsp;/&nbsp; <a href="#" data-filter="teach">Teaching</a>&nbsp;)</p>
+                <p class="sub" id="sub-education" style="display:none">(&nbsp;<a href="#" data-filter="all" class="active">All</a>&nbsp;)</p>
               </td>
             </tr>
           </tbody></table>
@@ -241,7 +279,9 @@ h2 {
         </div>
       </td>
       <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <span class="papertitle">DDR3 Memory Controller</span>
+                <a href="#project/memctrl" data-cat="dd">
+                  <span class="papertitle">DDR3 Memory Controller (WIP)</span>
+                </a>
                 <br>
                 <a class="repo-link" href="https://github.com/john-paul-sm/MemCTRL">GitHub</a>
                 <p></p>
@@ -256,7 +296,9 @@ h2 {
         </div>
       </td>
       <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <span class="papertitle">Superscalar RISC-V Processor</span>
+                <a href="#project/superscalar-rv" data-cat="dd">
+                  <span class="papertitle">Superscalar RISC-V Processor (WIP)</span>
+                </a>
                 <br>
                 <a class="repo-link" href="https://github.com/john-paul-sm/superscalar-rv">GitHub</a>
                 <p></p>
@@ -271,7 +313,9 @@ h2 {
         </div>
       </td>
       <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <span class="papertitle">UVM Verification of an Asynchronous FIFO</span>
+                <a href="#project/async-fifo" data-cat="dd">
+                  <span class="papertitle">UVM Verification of an Asynchronous FIFO</span>
+                </a>
                 <br>
                 <a class="repo-link" href="https://github.com/john-paul-sm/async-fifo">GitHub</a>
                 <p></p>
@@ -286,7 +330,9 @@ h2 {
         </div>
       </td>
       <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <span class="papertitle">Pipelined RISC-V Processor</span>
+                <a href="#project/pipelined-rv" data-cat="dd">
+                  <span class="papertitle">Pipelined RISC-V Processor</span>
+                </a>
                 <br>
                 <a class="repo-link" href="https://github.com/john-paul-sm/pipelined-rv">GitHub</a>
                 <p></p>
@@ -301,7 +347,9 @@ h2 {
         </div>
       </td>
       <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <span class="papertitle">Single-Cycle RISC-V Processor</span>
+                <a href="#project/single-cycle-rv" data-cat="dd">
+                  <span class="papertitle">Single-Cycle RISC-V Processor</span>
+                </a>
                 <br>
                 <a class="repo-link" href="https://github.com/john-paul-sm/ASICWRU_SimpleCounter">GitHub</a> | <a class="repo-link" href="https://john-paul-sm.github.io/ASICWRU_SimpleCounter/">GDS Viewer</a>
                 <p></p>
@@ -320,7 +368,7 @@ h2 {
                   </div>
                 </td>
                 <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                  <span class="papertitle">Teaching Assistant: Embedded Systems Design and Laboratory</span>
+                  <span class="papertitle" data-cat="teach">Teaching Assistant: Embedded Systems Design and Laboratory</span>
                   <br>
                   Case School of Engineering
                   <br>
@@ -337,7 +385,7 @@ h2 {
                   </div>
                 </td>
                 <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                  <span class="papertitle">Control Systems Engineer</span>
+                  <span class="papertitle" data-cat="eng">Control Systems Engineer</span>
                   <br>
                   North Star BlueScope Steel
                   <br>
@@ -348,18 +396,131 @@ h2 {
               </tr>
             </tbody></table>
           </div>
+
+          <div class="tab" id="education" style="display:none">
+            <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+              <tr>
+                <td style="padding:16px 16px 8px;width:100%;vertical-align:top">
+                  <span class="papertitle">Case Western Reserve University</span>
+                  <br>
+                  B.S. Electrical Engineering &amp; Computer Engineering
+                  <p></p>
+                  <p>Case School of Engineering, Cleveland, Ohio.</p>
+                </td>
+              </tr>
+            </tbody></table>
+          </div>
+
+          <!-- Project read-up pages: shown at #project/<id> -->
+          <div class="tab detail" id="project-memctrl" style="display:none">
+            <div style="padding:16px">
+              <a class="back" href="#projects">&larr; Back to Portfolio</a>
+              <h2>DDR3 Memory Controller (WIP)</h2>
+              <p><img src="images/memctrl.svg" width="260" alt=""></p>
+              <p>A DDR3 memory controller. This project is a work in progress.</p>
+              <p><a href="https://github.com/john-paul-sm/MemCTRL">View on GitHub</a></p>
+            </div>
+          </div>
+
+          <div class="tab detail" id="project-superscalar-rv" style="display:none">
+            <div style="padding:16px">
+              <a class="back" href="#projects">&larr; Back to Portfolio</a>
+              <h2>Superscalar RISC-V Processor (WIP)</h2>
+              <p><img src="images/superscalar-rv.svg" width="260" alt=""></p>
+              <p>A superscalar RISC-V processor, following on from the pipelined core. This project is a work in progress.</p>
+              <p><a href="https://github.com/john-paul-sm/superscalar-rv">View on GitHub</a></p>
+            </div>
+          </div>
+
+          <div class="tab detail" id="project-async-fifo" style="display:none">
+            <div style="padding:16px">
+              <a class="back" href="#projects">&larr; Back to Portfolio</a>
+              <h2>UVM Verification of an Asynchronous FIFO</h2>
+              <p><img src="images/async-fifo.svg" width="260" alt=""></p>
+              <p>An asynchronous FIFO verified with a UVM testbench.</p>
+              <p><a href="https://github.com/john-paul-sm/async-fifo">View on GitHub</a></p>
+            </div>
+          </div>
+
+          <div class="tab detail" id="project-pipelined-rv" style="display:none">
+            <div style="padding:16px">
+              <a class="back" href="#projects">&larr; Back to Portfolio</a>
+              <h2>Pipelined RISC-V Processor</h2>
+              <p><img src="images/pipelined-rv.svg" width="260" alt=""></p>
+              <p>A 5-stage in-order RV32IM core. Runs at 90 MHz on a PYNQ-Z2 FPGA and closes timing at about 94 MHz in SKY130 synthesis (pre-layout).</p>
+              <p><a href="https://github.com/john-paul-sm/pipelined-rv">View on GitHub</a></p>
+            </div>
+          </div>
+
+          <div class="tab detail" id="project-single-cycle-rv" style="display:none">
+            <div style="padding:16px">
+              <a class="back" href="#projects">&larr; Back to Portfolio</a>
+              <h2>Single-Cycle RISC-V Processor</h2>
+              <p><img src="images/single-cycle-riscv.webp" width="260" alt=""></p>
+              <p>A single-cycle RISC-V processor running a simple counter sequence, taped out on Tiny Tapeout's GF 26b shuttle.</p>
+              <p><a href="https://john-paul-sm.github.io/ASICWRU_SimpleCounter/">Project page</a></p>
+            </div>
+          </div>
         </td>
       </tr>
     </tbody></table>
   <script>
-    function showTab() {
-      var id = location.hash.slice(1);
-      if (['projects', 'experience'].indexOf(id) < 0) id = 'about';
-      ['about', 'projects', 'experience'].forEach(function (t) {
-        document.getElementById(t).style.display = (t === id) ? '' : 'none';
-        document.getElementById('tab-' + t).style.fontWeight = (t === id) ? '700' : '400';
+    var TABS = ['about', 'projects', 'experience', 'education'];
+    var filters = { projects: 'all', experience: 'all', education: 'all' };
+
+    function applyFilter(tab) {
+      var f = filters[tab];
+      var root = document.getElementById(tab);
+      var items = root.querySelectorAll('[data-cat]');
+      var shown = 0;
+      Array.prototype.forEach.call(items, function (el) {
+        var row = el.closest('tr');
+        var on = (f === 'all' || el.getAttribute('data-cat') === f);
+        row.style.display = on ? '' : 'none';
+        if (on) shown++;
+      });
+      var empty = root.querySelector('.empty');
+      if (!empty) {
+        empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'Nothing here yet.';
+        root.appendChild(empty);
+      }
+      empty.style.display = (items.length && !shown) ? '' : 'none';
+      var links = document.querySelectorAll('#sub-' + tab + ' a');
+      Array.prototype.forEach.call(links, function (a) {
+        a.className = (a.getAttribute('data-filter') === f) ? 'active' : '';
       });
     }
+
+    function showTab() {
+      var hash = location.hash.slice(1);
+      var detail = hash.indexOf('project/') === 0 ? document.getElementById('project-' + hash.slice(8)) : null;
+      var id = detail ? 'detail' : hash;
+      if (TABS.indexOf(id) < 0 && id !== 'detail') id = 'about';
+
+      TABS.forEach(function (t) {
+        document.getElementById(t).style.display = (t === id) ? '' : 'none';
+        document.getElementById('tab-' + t).style.fontWeight = (t === id || (id === 'detail' && t === 'projects')) ? '700' : '400';
+        var sub = document.getElementById('sub-' + t);
+        if (sub) sub.style.display = (t === id) ? '' : 'none';
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.detail'), function (d) {
+        d.style.display = (d === detail) ? '' : 'none';
+      });
+      if (filters[id]) applyFilter(id);
+      if (detail) window.scrollTo(0, 0);
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.sub a'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var tab = a.parentNode.id.replace('sub-', '');
+        filters[tab] = a.getAttribute('data-filter');
+        applyFilter(tab);
+      });
+    });
+
     window.addEventListener('hashchange', showTab);
     showTab();
   </script>
