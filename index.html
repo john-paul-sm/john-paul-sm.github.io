@@ -309,7 +309,7 @@ h2 {
             <tr>
       <td style="padding:16px;width:36%;vertical-align:top">
         <div class="one" style="height:auto">
-          <img src='images/async-fifo.svg' width="260" style="height:auto">
+          <img class="visible" src='images/async-fifo.png' width="260" style="height:auto">
         </div>
       </td>
       <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
@@ -483,7 +483,7 @@ h2 {
             <div style="padding:16px">
               <a class="back" href="#projects">&larr; Back to Portfolio</a>
               <h2>UVM Verification of an Asynchronous FIFO</h2>
-              <p><img src="images/async-fifo.svg" width="260" alt=""></p>
+              <p><img src="images/async-fifo.png" width="520" alt="Asynchronous FIFO clock domain crossing diagram"></p>
               <p>An asynchronous FIFO verified with a UVM testbench.</p>
               <p><a href="https://github.com/john-paul-sm/async-fifo">View on GitHub</a></p>
             </div>
@@ -521,7 +521,9 @@ h2 {
       var items = root.querySelectorAll('[data-cat]');
       var shown = 0;
       Array.prototype.forEach.call(items, function (el) {
-        var row = el.closest('tr') || el;
+        // Only use a table row inside this tab; otherwise closest('tr') would find the page's outer layout row.
+        var tr = el.closest('tr');
+        var row = (tr && root.contains(tr) && tr !== root) ? tr : el;
         var on = (f === 'all' || el.getAttribute('data-cat') === f);
         row.style.display = on ? '' : 'none';
         if (on) shown++;
