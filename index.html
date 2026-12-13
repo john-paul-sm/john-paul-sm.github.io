@@ -1,624 +1,936 @@
 <!DOCTYPE HTML>
 <html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-    <title>John Paul Magbitang</title>
-
-    <meta name="author" content="John Paul Magbitang">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>John Paul S. Magbitang</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+
+    <meta name="author" content="John Paul S. Magbitang">
+    <meta name="description" content="Electrical &amp; Computer Engineering student at CWRU focused on RTL design and verification. Projects in RISC-V processors, memory controllers and UVM verification.">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="John Paul S. Magbitang">
+    <meta property="og:title" content="John Paul S. Magbitang">
+    <meta property="og:description" content="Electrical &amp; Computer Engineering student at CWRU focused on RTL design and verification.">
+    <meta property="og:url" content="https://john-paul-sm.github.io/">
+    <meta property="og:image" content="https://john-paul-sm.github.io/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="John Paul S. Magbitang, Electrical and Computer Engineering student">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="John Paul S. Magbitang">
+    <meta name="twitter:description" content="Electrical &amp; Computer Engineering student at CWRU focused on RTL design and verification.">
+    <meta name="twitter:image" content="https://john-paul-sm.github.io/images/og-image.png">
+
     <style>
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+/* Notion-style design tokens: warm neutrals share one hue; blue is the link accent */
+:root {
+  --hue: 48;
+  --bg: #fff;
+  --sidebar: hsl(60 12% 96.8%);
+  --text: hsl(var(--hue) 9% 20%);
+  --muted: hsl(var(--hue) 3% 45%);
+  --line: hsl(var(--hue) 9% 20% / .10);
+  --hover: hsl(var(--hue) 9% 20% / .06);
+  --active: hsl(var(--hue) 9% 20% / .08);
+  --link: #0b6bcb;
+  --ring: #2383e2;
+  --radius: 6px;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
 }
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+* {
+  box-sizing: border-box;
 }
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+[hidden] {
+  display: none !important;
 }
 
 html {
   overflow-y: scroll;
-  /* reserve the gutter on both sides so the page stays centred on the window */
-  scrollbar-gutter: stable both-edges;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
 }
 
-.sub {
-  margin: 20px 0 0;
-  font-size: 14px;
-  font-weight: normal;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
 
-.sub a {
-  font-size: 14px;
+p {
+  margin: 0 0 12px;
 }
 
-.sub a.active {
-  font-weight: 700;
+/* Links stay blue and keep their colour on hover */
+.content a,
+.crumbs a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-.back {
-  display: inline-block;
-  margin-bottom: 12px;
+button {
+  font: inherit;
+  color: inherit;
 }
 
-.detail img {
-  max-width: 100%;
-  height: auto;
+/* Keep the focus ring */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-.detail p {
-  line-height: 1.5;
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 30;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: var(--radius);
 }
 
-.empty {
-  padding: 16px;
+.skip:focus {
+  top: 12px;
 }
 
-a {
-  color: #1772d0;
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+
+/* App shell */
+.app {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow-y: auto;
+  padding: 8px 8px 24px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+}
+
+.workspace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
   text-decoration: none;
 }
 
-.repo-link {
+.workspace:hover {
+  background: var(--hover);
+}
+
+.workspace.active {
+  background: var(--active);
+}
+
+.menu,
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius);
+}
+
+.menu-row:hover {
+  background: var(--hover);
+}
+
+.menu-row.active {
+  background: var(--active);
+}
+
+.menu-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 8px 5px 0;
+  color: var(--text);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.menu-row.active .menu-link {
+  font-weight: 600;
+}
+
+.caret,
+.caret-spacer {
+  flex: none;
+  width: 24px;
+  height: 28px;
+}
+
+.caret {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.caret svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .15s ease-out;
+}
+
+.menu-item.open > .menu-row .caret svg {
+  transform: rotate(90deg);
+}
+
+.submenu {
+  display: none;
+  margin-left: 24px;
+}
+
+.menu-item.open > .submenu {
+  display: block;
+}
+
+.submenu .menu-link {
+  padding: 5px 8px;
+  border-radius: var(--radius);
+}
+
+.submenu .menu-link:hover {
+  background: var(--hover);
+}
+
+.submenu a[aria-current="true"] {
+  background: var(--active);
+  font-weight: 600;
+}
+
+/* Top bar with breadcrumbs */
+.main {
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--hover);
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crumbs .here {
+  color: var(--text);
+}
+
+.scrim {
+  display: none;
+}
+
+/* Page */
+.content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 24px 96px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Fade overlapping content as one group */
+.tab {
+  display: none;
+}
+
+.tab.active {
+  display: block;
+  animation: fade-in .2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
+  scroll-margin-top: 64px;
+}
+
+.entry-body {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.entry:not([hidden]) ~ .entry:not([hidden]) {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.semester {
+  margin: 20px 0 4px;
+  font-weight: 600;
+}
+
+.semester:first-of-type {
+  margin-top: 12px;
+}
+
+.courses {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.copy-email {
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.copy-note {
+  margin-left: 8px;
+  color: var(--muted);
+}
+
+.entry-title a {
+  text-decoration: none;
+}
+
+.entry-title a:hover {
   text-decoration: underline;
 }
 
-body,
-td,
-th,
-tr,
-p,
-a {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 17px;
+.back {
+  margin: 0 0 16px;
 }
 
-strong {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 17px;
+#detail-body .meta {
+  margin: 0 0 16px;
 }
 
-h2 {
-  margin: 0;
-  font-weight: normal;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 22px;
+#detail-body .shot {
+  max-width: 520px;
+  margin-bottom: 16px;
 }
 
-.papertitle {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.name {
-  padding-top: 20px;
-  margin: 0;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 32px;
-}
-
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
-}
-
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-.fade {
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-
-.tabs a {
-  font-size: 22px;
-}
-
-.one img {
-  visibility: hidden;
-}
-
-.one img.visible {
-  visibility: visible;
-}
-
-/* Every portfolio and experience image gets the same 4:3 frame, so rows line up. */
-#projects .one img,
-#experience .one img {
-  display: block;
-  width: 260px;
-  height: 195px !important;
+#detail-body .shot.diagram {
+  aspect-ratio: auto;
   object-fit: contain;
 }
 
-#projects .one img[style*="cover"],
-#experience .one img[style*="cover"] {
-  object-fit: cover;
+.entry-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-@media (max-width: 600px) {
-  #projects .one img,
-  #experience .one img {
-    width: 100%;
-    max-width: 260px;
-    height: auto !important;
-    aspect-ratio: 4 / 3;
-  }
+.meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
 
-  #projects table, #projects tbody, #projects tr, #projects td,
-  #experience table, #experience tbody, #experience tr, #experience td {
+.meta + .meta {
+  margin-top: 0;
+}
+
+.meta a {
+  white-space: nowrap;
+}
+
+.entry .desc {
+  margin: 12px 0 0;
+}
+
+.entry-body > :last-child {
+  margin-bottom: 0;
+}
+
+#about-bio,
+#about-links {
+  scroll-margin-top: 64px;
+}
+
+.shot.diagram {
+  object-fit: contain;
+  background: #fdfdfd;
+}
+
+.shot {
+  display: block;
+  grid-column: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  padding: 24px;
+  border: 0;
+  background: transparent;
+  place-items: center;
+}
+
+.lightbox[open] {
+  display: grid;
+}
+
+.lightbox::backdrop {
+  background: hsl(var(--hue) 9% 12% / .78);
+}
+
+.lightbox img {
+  width: min(92vw, 820px);
+  height: min(84svh, 820px);
+  object-fit: contain;
+  padding: 12px;
+  background: #fff;
+  border-radius: var(--radius);
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entry-body {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 820px) {
+  .app {
     display: block;
-    width: auto !important;
-    box-sizing: border-box;
   }
-  #projects td, #experience td {
-    padding: 8px 16px !important;
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    width: min(290px, 86vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .2s ease-out, visibility 0s linear .2s;
+    box-shadow: none;
   }
-  #projects tr, #experience tr {
-    margin-bottom: 12px;
+  .sidebar-open .sidebar {
+    transform: none;
+    visibility: visible;
+    transition: transform .2s ease-out, visibility 0s;
+    box-shadow: 0 0 24px hsl(var(--hue) 9% 20% / .18);
   }
-  .one {
-    width: auto;
+  .sidebar-open .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: hsl(var(--hue) 9% 20% / .35);
   }
-  .one img {
-    width: 100%;
-    max-width: 260px;
-    height: auto !important;
+  .menu-toggle {
+    display: grid;
   }
-  .name {
-    font-size: 26px;
+  .topbar {
+    padding: 0 12px;
   }
-  .tabs a {
-    font-size: 18px;
+  .content {
+    padding: 16px 16px 64px;
   }
+  .page-title {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tab.active { animation: none; }
+  .caret svg, .sidebar, .sidebar-open .sidebar { transition: none; }
 }
     </style>
   </head>
 
   <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:100%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  John Paul S. Magbitang
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2 class="tabs">
-                  <a href="#about" id="tab-about">About</a> &nbsp;&nbsp;/&nbsp;&nbsp;
-                  <a href="#projects" id="tab-projects">Portfolio</a> &nbsp;&nbsp;/&nbsp;&nbsp;
-                  <a href="#experience" id="tab-experience">Experience</a> &nbsp;&nbsp;/&nbsp;&nbsp;
-                  <a href="#misc" id="tab-misc">Misc</a>
-                </h2>
-                <p class="sub" id="sub-projects" style="display:none"><a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="dd">Digital Design &amp; Verification</a> &nbsp;/&nbsp; <a href="#" data-filter="emb">Embedded</a></p>
-                <p class="sub" id="sub-experience" style="display:none"><a href="#" data-filter="all" class="active">All</a> &nbsp;/&nbsp; <a href="#" data-filter="eng">Engineering</a> &nbsp;/&nbsp; <a href="#" data-filter="teach">Teaching</a></p>
-                <p class="sub" id="sub-misc" style="display:none"><a href="#" data-filter="inv" class="active">Involvement</a> &nbsp;/&nbsp; <a href="#" data-filter="course">Coursework</a> &nbsp;/&nbsp; <a href="#" data-filter="skills">Skills</a></p>
-              </td>
-            </tr>
-          </tbody></table>
-
-          <div class="tab" id="about">
-            <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <p>
-                    I'm an Electrical Engineering &amp; Computer Engineering junior student at CWRU strongly interested in the end-to-end chip design process, especially RTL design and verification. I'm currently working with Gourav Datta's research group as an undergraduate researcher on near-sensor computing. Please take a look around my portfolio to learn more about my projects and learning journey!
-                  </p>
-                  <p>
-                    Contact me at <strong id="copy-email" title="Copy email" role="button" tabindex="0" style="cursor:pointer">johnpaul.magbitang@case.edu</strong>
-                  </p>
-                  <p>
-                    <a href="mailto:johnpaul.magbitang@case.edu">Email</a> &nbsp;/&nbsp;
-                    <a href="https://github.com/john-paul-sm" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;/&nbsp;
-                  <a href="https://www.linkedin.com/in/jp-magbitang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                  </p>
-                </td>
-              </tr>
-            </tbody></table>
-          </div>
-
-          <div class="tab" id="projects" style="display:none">
-
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-            <tr>
-      <td style="padding:16px;width:36%;vertical-align:top">
-        <div class="one" style="height:auto">
-          <img src='images/memctrl.svg' width="260" style="height:auto">
-        </div>
-      </td>
-      <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <a href="#project/memctrl" data-cat="dd">
-                  <span class="papertitle">DDR3 Memory Controller (WIP)</span>
-                </a>
-                <br>
-                <a class="repo-link" href="https://github.com/john-paul-sm/MemCTRL">GitHub</a>
-                <p></p>
-                <p>A DDR3 memory controller.</p>
-              </td>
-            </tr>
-
-            <tr>
-      <td style="padding:16px;width:36%;vertical-align:top">
-        <div class="one" style="height:auto">
-          <img src='images/superscalar-rv.svg' width="260" style="height:auto">
-        </div>
-      </td>
-      <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <a href="#project/superscalar-rv" data-cat="dd">
-                  <span class="papertitle">Superscalar RISC-V Processor (WIP)</span>
-                </a>
-                <br>
-                <a class="repo-link" href="https://github.com/john-paul-sm/superscalar-rv">GitHub</a>
-                <p></p>
-                <p>A superscalar RISC-V processor, following on from the pipelined core.</p>
-              </td>
-            </tr>
-
-            <tr>
-      <td style="padding:16px;width:36%;vertical-align:top">
-        <div class="one" style="height:auto">
-          <img class="visible" src='images/async-fifo.png' width="260" style="height:auto">
-        </div>
-      </td>
-      <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <a href="#project/async-fifo" data-cat="dd">
-                  <span class="papertitle">UVM Verification of an Asynchronous FIFO</span>
-                </a>
-                <br>
-                <a class="repo-link" href="https://github.com/john-paul-sm/async-fifo">GitHub</a>
-                <p></p>
-                <p>An asynchronous FIFO verified with a UVM testbench.</p>
-              </td>
-            </tr>
-
-            <tr>
-      <td style="padding:16px;width:36%;vertical-align:top">
-        <div class="one" style="height:auto">
-          <img src='images/pipelined-rv.svg' width="260" style="height:auto">
-        </div>
-      </td>
-      <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <a href="#project/pipelined-rv" data-cat="dd">
-                  <span class="papertitle">Pipelined RISC-V Processor</span>
-                </a>
-                <br>
-                <a class="repo-link" href="https://github.com/john-paul-sm/pipelined-rv">GitHub</a>
-                <p></p>
-                <p>A 5-stage in-order RV32IM core. Runs at 90 MHz on a PYNQ-Z2 FPGA and closes timing at about 94 MHz in SKY130 synthesis (pre-layout).</p>
-              </td>
-            </tr>
-
-            <tr>
-      <td style="padding:16px;width:36%;vertical-align:top">
-        <div class="one" style="height:auto">
-          <img class="visible" src='images/single-cycle-riscv.webp' width="260" height="195" style="object-fit:cover">
-        </div>
-      </td>
-      <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                <a href="#project/single-cycle-rv" data-cat="dd">
-                  <span class="papertitle">Single-Cycle RISC-V Processor</span>
-                </a>
-                <br>
-                <a class="repo-link" href="https://github.com/john-paul-sm/ASICWRU_SimpleCounter">GitHub</a> | <a class="repo-link" href="https://john-paul-sm.github.io/ASICWRU_SimpleCounter/">GDS Viewer</a>
-                <p></p>
-                <p>A single-cycle RISC-V processor running a simple counter sequence, taped out on Tiny Tapeout's GF 26b shuttle.</p>
-              </td>
-            </tr>
-
-          </tbody></table>
-          </div>
-          <div class="tab" id="experience" style="display:none">
-            <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-                <td style="padding:16px;width:36%;vertical-align:top">
-                  <div class="one" style="height:auto">
-                    <img class="visible" src='images/teaching-assistant.webp' width="260" height="195" style="object-fit:cover">
-                  </div>
-                </td>
-                <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                  <span class="papertitle" data-cat="teach">Laboratory Teaching Assistant</span>
-                  <br>
-                  Case School of Engineering
-                  <br>
-                  <em>08/2026 - 12/2026</em>
-                  <p></p>
-                  <p>As a TA for <strong>ECSE 303: Embedded Systems Design and Laboratory</strong>, my responsibilities include assisting over 40 students across 2 sections in completing their labs such as debugging circuits and C programs, as well as reviewing lab reports and grading project demonstrations. </p>
-                </td>
-              </tr>
-
-              <tr>
-                <td style="padding:16px;width:36%;vertical-align:top">
-                  <div class="one" style="height:auto">
-                    <img class="visible" src='images/control-systems.png' width="260" height="195" style="object-fit:cover">
-                  </div>
-                </td>
-                <td style="padding:16px 8px 8px;width:64%;vertical-align:top">
-                  <span class="papertitle" data-cat="eng">Control Systems Engineer</span>
-                  <br>
-                  North Star BlueScope Steel
-                  <br>
-                  <em>05/2026 - 08/2026</em>
-                  <p></p>
-                  <p>I worked on developing C++ programs for a thermal stereo camera setup (2x FLIR A400s side-by-side) including the image calibration, synchronized captures, point cloud generation, and a receiver for coil data. I also wrote multiple Bash scripts for the induction heating telemetry across the plant's airgapped data diode network.</p>
-                </td>
-              </tr>
-            </tbody></table>
-          </div>
-
-          <div class="tab" id="misc" style="display:none">
-            <div data-cat="inv">
-              <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-                <tr>
-                  <td style="padding:16px 16px 8px;width:100%;vertical-align:top">
-                    <span class="papertitle">Co-founder / President</span>
-                    <br>
-                    ASICWRU
-                    <br>
-                    <em>08/2026 - Present</em>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td style="padding:16px 16px 8px;width:100%;vertical-align:top">
-                    <span class="papertitle">Treasurer</span>
-                    <br>
-                    CWRU CHIPS
-                    <br>
-                    <em>08/2025 - Present</em>
-                  </td>
-                </tr>
-              </tbody></table>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></symbol>
+    </svg>
+    <a class="skip" href="#content">Skip to content</a>
+    <dialog class="lightbox" id="lightbox" aria-label="Image preview">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" alt="">
+    </dialog>
+    <div class="app">
+      <nav class="sidebar" id="sidebar" aria-label="Site navigation">
+        <a class="workspace" id="tab-about" href="#about"><span>John Paul S. Magbitang</span></a>
+        <ul class="menu">
+          <li class="menu-item" data-tab="projects">
+            <div class="menu-row">
+              <button type="button" class="caret" aria-expanded="false" aria-label="Toggle Projects menu"><svg><use href="#i-chev"/></svg></button>
+              <a href="#projects" id="tab-projects" class="menu-link">Projects</a>
             </div>
-
-            <div data-cat="course" style="padding:16px">
-              <p><strong>Spring 2027</strong></p>
-              <ul>
-                <li>ECSE 233: Introduction to Data Structures</li>
-                <li>ECSE 317: Computer Design - FPGAs</li>
-                <li>ECSE 386: Quantum Computing, Information, and Devices</li>
-                <li>ECSE 395: Junior Engineering Design Seminar</li>
-                <li>WRIT 213: Introduction to Technical Communication</li>
-              </ul>
-              <p><strong>Fall 2026</strong></p>
-              <ul>
-                <li>CSDS 236: The C/C++ Programming Language</li>
-                <li>ECSE 301: Digital Logic Laboratory</li>
-                <li>ECSE 302: Discrete Mathematics</li>
-                <li>ECSE 318: VLSI/CAD</li>
-                <li>ECSE 600: Next-Generation Computing: Low Power Design and Alternative Paradigms</li>
-                <li>ENGR 399: Impact of Engineering on Society</li>
-              </ul>
-              <p><strong>Spring 2026</strong></p>
-              <ul>
-                <li>ECSE 245: Electronic Circuits</li>
-                <li>ECSE 309: Electromagnetic Fields I</li>
-                <li>ECSE 314: Computer Architecture</li>
-                <li>ECSE 315: Digital Systems Design</li>
-              </ul>
-              <p><strong>Fall 2025</strong></p>
-              <ul>
-                <li>ECSE 132: Programming in Java</li>
-                <li>ECSE 281: Logic Design and Computer Organization</li>
-                <li>ECSE 303: Embedded Systems Design and Laboratory</li>
-                <li>ENGR 210: Introduction to Circuits and Instrumentation</li>
-                <li>MATH 224: Elementary Differential Equations</li>
-              </ul>
-              <p><strong>Spring 2025</strong></p>
-              <ul>
-                <li>AIQS 100: Inquiry Seminar</li>
-                <li>CHIN 102: Elementary Chinese II</li>
-                <li>ENGR 130: Foundations of Engineering and Programming</li>
-                <li>PSCL 230: Child Psychology</li>
-                <li>STAT 312: Statistics for Engineering and Science</li>
-              </ul>
-              <p><strong>Fall 2024</strong></p>
-              <ul>
-                <li>CHIN 101: Elementary Chinese I</li>
-                <li>ENGR 145: Chemistry of Materials</li>
-                <li>MATH 223: Calculus for Science and Engineering III</li>
-                <li>PHYS 122: General Physics II - Electricity and Magnetism</li>
-              </ul>
+            <ul class="submenu">
+              <li><a class="menu-link" href="#projects-rtl">RTL Design &amp; Verification</a></li>
+              <li><a class="menu-link" href="#projects-embedded">Embedded</a></li>
+              <li><a class="menu-link" href="#projects-other">Other</a></li>
+            </ul>
+          </li>
+          <li class="menu-item" data-tab="experience">
+            <div class="menu-row">
+              <button type="button" class="caret" aria-expanded="false" aria-label="Toggle Experience menu"><svg><use href="#i-chev"/></svg></button>
+              <a href="#experience" id="tab-experience" class="menu-link">Experience</a>
             </div>
-
-            <div data-cat="skills" style="padding:16px">
-              <p>Nothing here yet.</p>
+            <ul class="submenu">
+              <li><a class="menu-link" href="#experience-industry">Industry</a></li>
+              <li><a class="menu-link" href="#experience-teaching">Teaching</a></li>
+              <li><a class="menu-link" href="#experience-research">Research</a></li>
+            </ul>
+          </li>
+          <li class="menu-item" data-tab="misc">
+            <div class="menu-row">
+              <button type="button" class="caret" aria-expanded="false" aria-label="Toggle Other menu"><svg><use href="#i-chev"/></svg></button>
+              <a href="#misc" id="tab-misc" class="menu-link">Other</a>
             </div>
-          </div>
+            <ul class="submenu">
+              <li><a class="menu-link" href="#misc-involvement">Involvement</a></li>
+              <li><a class="menu-link" href="#misc-skills">Skills</a></li>
+              <li><a class="menu-link" href="#misc-coursework">Coursework</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="scrim" id="scrim"></div>
 
-          <!-- Project read-up pages: shown at #project/<id> -->
-          <div class="tab detail" id="project-memctrl" style="display:none">
-            <div style="padding:16px">
-              <a class="back" href="#projects">&larr; Back to Portfolio</a>
-              <h2>DDR3 Memory Controller (WIP)</h2>
-              <p><img src="images/memctrl.svg" width="260" alt=""></p>
-              <p>A DDR3 memory controller. This project is a work in progress.</p>
-              <p><a href="https://github.com/john-paul-sm/MemCTRL">View on GitHub</a></p>
-            </div>
-          </div>
+      <div class="main">
+        <header class="topbar">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="icon" style="color:inherit"><use href="#i-menu"/></svg></button>
+          <div class="crumbs" id="crumbs" aria-label="Breadcrumb"></div>
+        </header>
 
-          <div class="tab detail" id="project-superscalar-rv" style="display:none">
-            <div style="padding:16px">
-              <a class="back" href="#projects">&larr; Back to Portfolio</a>
-              <h2>Superscalar RISC-V Processor (WIP)</h2>
-              <p><img src="images/superscalar-rv.svg" width="260" alt=""></p>
-              <p>A superscalar RISC-V processor, following on from the pipelined core. This project is a work in progress.</p>
-              <p><a href="https://github.com/john-paul-sm/superscalar-rv">View on GitHub</a></p>
-            </div>
-          </div>
+        <main class="content" id="content">
+          <section class="tab active" id="about">
+            <h1 class="page-title" id="about-title">Hi, I'm JP 👋</h1>
+            <p id="about-bio">I'm an Electrical Engineering &amp; Computer Engineering junior student at CWRU strongly interested in the end-to-end chip design process, especially RTL design and verification. I'm currently working with Gourav Datta's research group as an undergraduate researcher on near-sensor computing. Please take a look around my portfolio to learn more about my projects and learning journey!</p>
+            <p id="about-contact">Contact me at <strong class="copy-email" id="copy-email" title="Click to copy" role="button" tabindex="0">johnpaul.magbitang@case.edu</strong><span class="copy-note" id="copy-note" aria-live="polite"></span></p>
+            <p id="about-links">
+              <a href="mailto:johnpaul.magbitang@case.edu">Email</a> /
+              <a href="https://github.com/john-paul-sm" target="_blank" rel="noopener noreferrer">GitHub</a> /
+              <a href="https://www.linkedin.com/in/jp-magbitang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+          </section>
 
-          <div class="tab detail" id="project-async-fifo" style="display:none">
-            <div style="padding:16px">
-              <a class="back" href="#projects">&larr; Back to Portfolio</a>
-              <h2>UVM Verification of an Asynchronous FIFO</h2>
-              <p><img src="images/async-fifo.png" width="520" alt="Asynchronous FIFO clock domain crossing diagram"></p>
-              <p>An asynchronous FIFO verified with a UVM testbench.</p>
-              <p><a href="https://github.com/john-paul-sm/async-fifo">View on GitHub</a></p>
-            </div>
-          </div>
+          <section class="tab" id="projects">
+            <h1 class="sr-only" id="projects-title">Projects</h1>
+            <p class="empty" hidden>Nothing here yet.</p>
+            <article class="entry" id="proj-logic-dash" data-cat="rtl" data-slug="logic-dash">
+              <img class="shot" src="images/logic-dash.png" width="320" height="240" alt="Logic Dash title screen">
+              <div class="entry-body">
+                <h2 class="entry-title"><a href="#project/logic-dash">Logic Dash</a></h2>
+                <p class="desc">A game inspired by Geometry Dash working on a PYNQ Z2 FPGA with HDMI support.</p>
+              </div>
+            </article>
 
-          <div class="tab detail" id="project-pipelined-rv" style="display:none">
-            <div style="padding:16px">
-              <a class="back" href="#projects">&larr; Back to Portfolio</a>
-              <h2>Pipelined RISC-V Processor</h2>
-              <p><img src="images/pipelined-rv.svg" width="260" alt=""></p>
-              <p>A 5-stage in-order RV32IM core. Runs at 90 MHz on a PYNQ-Z2 FPGA and closes timing at about 94 MHz in SKY130 synthesis (pre-layout).</p>
-              <p><a href="https://github.com/john-paul-sm/pipelined-rv">View on GitHub</a></p>
-            </div>
-          </div>
+            <article class="entry" id="proj-memctrl" data-cat="rtl" data-slug="memctrl">
+              <img class="shot" hidden src="images/memctrl.svg" width="320" height="240" alt="DDR3 memory controller block diagram">
+              <div class="entry-body">
+                <h2 class="entry-title"><a href="#project/memctrl">DDR3 Memory Controller (WIP)</a></h2>
+                <p class="meta"><a href="https://github.com/john-paul-sm/MemCTRL">GitHub</a></p>
+                <p class="desc">A DDR3 memory controller.</p>
+            
+              </div>
+            </article>
 
-          <div class="tab detail" id="project-single-cycle-rv" style="display:none">
-            <div style="padding:16px">
-              <a class="back" href="#projects">&larr; Back to Portfolio</a>
-              <h2>Single-Cycle RISC-V Processor</h2>
-              <p><img src="images/single-cycle-riscv.webp" width="260" alt=""></p>
-              <p>A single-cycle RISC-V processor running a simple counter sequence, taped out on Tiny Tapeout's GF 26b shuttle.</p>
-              <p><a href="https://john-paul-sm.github.io/ASICWRU_SimpleCounter/">Project page</a></p>
-            </div>
-          </div>
-        </td>
-      </tr>
-    </tbody></table>
+            <article class="entry" id="proj-superscalar" data-cat="rtl" data-slug="superscalar-rv">
+              <img class="shot" hidden src="images/superscalar-rv.svg" width="320" height="240" alt="Superscalar RISC-V pipeline diagram">
+              <div class="entry-body">
+                <h2 class="entry-title"><a href="#project/superscalar-rv">Superscalar RISC-V Processor (WIP)</a></h2>
+                <p class="meta"><a href="https://github.com/john-paul-sm/superscalar-rv">GitHub</a></p>
+                <p class="desc">A superscalar RISC-V processor, following on from the pipelined core.</p>
+            
+              </div>
+            </article>
+
+            <article class="entry" id="proj-async-fifo" data-cat="rtl" data-slug="async-fifo">
+              <img class="shot diagram" src="images/async-fifo.png" width="320" height="240" alt="Asynchronous FIFO clock domain crossing diagram">
+              <div class="entry-body">
+                <h2 class="entry-title"><a href="#project/async-fifo">UVM Verification of an Asynchronous FIFO</a></h2>
+                <p class="meta"><a href="https://github.com/john-paul-sm/async-fifo">GitHub</a></p>
+                <p class="desc">An asynchronous FIFO verified with a UVM testbench.</p>
+            
+              </div>
+            </article>
+
+            <article class="entry" id="proj-pipelined" data-cat="rtl" data-slug="pipelined-rv">
+              <img class="shot" hidden src="images/pipelined-rv.svg" width="320" height="240" alt="Pipelined RISC-V core diagram">
+              <div class="entry-body">
+                <h2 class="entry-title"><a href="#project/pipelined-rv">Pipelined RISC-V Processor</a></h2>
+                <p class="meta"><a href="https://github.com/john-paul-sm/pipelined-rv">GitHub</a></p>
+                <p class="desc">A 5-stage in-order RV32IM core. Runs at 90 MHz on a PYNQ-Z2 FPGA and closes timing at about 94 MHz in SKY130 synthesis (pre-layout).</p>
+            
+              </div>
+            </article>
+
+            <article class="entry" id="proj-single-cycle" data-cat="rtl" data-slug="single-cycle-rv">
+              <img class="shot visible" src="images/single-cycle-riscv.webp" width="320" height="240" alt="Tiny Tapeout demo board">
+              <div class="entry-body">
+                <h2 class="entry-title"><a href="#project/single-cycle-rv">Single-Cycle RISC-V Processor</a></h2>
+                <p class="meta"><a href="https://github.com/john-paul-sm/ASICWRU_SimpleCounter">GitHub</a> | <a href="https://john-paul-sm.github.io/ASICWRU_SimpleCounter/">GDS Viewer</a></p>
+                <p class="desc">A single-cycle RISC-V processor running a simple counter sequence, taped out on Tiny Tapeout's GF 26b shuttle.</p>
+            
+              </div>
+            </article>
+          </section>
+
+          <section class="tab" id="experience">
+            <h1 class="sr-only" id="experience-title">Experience</h1>
+            <p class="empty" hidden>Nothing here yet.</p>
+            <article class="entry" id="exp-research" data-cat="research">
+              <div class="entry-body">
+                <h2 class="entry-title">Undergraduate Researcher</h2>
+                <p class="meta">Datta Research Group</p>
+                <p class="meta"><em>11/2026 - Present</em></p>
+                <p class="desc">I'm working with Gourav Datta's research group on near-sensor computing.</p>
+              </div>
+            </article>
+
+            <article class="entry" id="exp-ta" data-cat="teaching">
+              <img class="shot visible" src="images/teaching-assistant.webp" width="320" height="240" alt="Temperature and humidity LCD lab setup">
+              <div class="entry-body">
+                <h2 class="entry-title">Teaching Assistant: Embedded Systems Design</h2>
+                <p class="meta">Case School of Engineering</p>
+                <p class="meta"><em>08/2026 - 12/2026</em></p>
+                <p class="desc">As a TA for <strong>ECSE 303: Embedded Systems Design and Laboratory</strong>, my responsibilities include assisting over 40 students across 2 sections in completing their labs such as debugging circuits and C programs, as well as reviewing lab reports and grading project demonstrations.</p>
+            
+              </div>
+            </article>
+
+            <article class="entry" id="exp-controls" data-cat="industry">
+              <img class="shot visible" src="images/control-systems.png" width="320" height="240" alt="Thermal camera view of a steel coil">
+              <div class="entry-body">
+                <h2 class="entry-title">Control Systems Engineer</h2>
+                <p class="meta">North Star BlueScope Steel</p>
+                <p class="meta"><em>05/2026 - 08/2026</em></p>
+                <p class="desc">I worked on developing C++ programs for a thermal stereo camera setup (2x FLIR A400s side-by-side) including the image calibration, synchronized captures, point cloud generation, and a receiver for coil data. I also wrote multiple Bash scripts for the induction heating telemetry across the plant's airgapped data diode network.</p>
+            
+              </div>
+            </article>
+          </section>
+
+          <section class="tab" id="misc">
+            <h1 class="sr-only" id="misc-title">Other</h1>
+            <p class="empty" hidden>Nothing here yet.</p>
+            <article class="entry" id="misc-asicwru" data-cat="involvement">
+              <img class="shot diagram" src="images/asicwru.png" width="320" height="240" alt="ASICWRU logo">
+              <div class="entry-body">
+                <h2 class="entry-title">Co-founder / President</h2>
+                <p class="meta">ASICWRU</p>
+                <p class="meta"><em>08/2026 - Present</em></p>
+                <p class="desc">ASICWRU is a group dedicated in giving students hands-on experience with chip design and its subfields. We achieve these through personal and group projects, with mentorship from upperclassmen and faculty.</p>
+              </div>
+            </article>
+
+            <article class="entry" id="misc-chips" data-cat="involvement">
+              <img class="shot diagram" src="images/cwru-chips.png" width="320" height="240" alt="CWRU CHIPS logo">
+              <div class="entry-body">
+                <h2 class="entry-title">Treasurer</h2>
+                <p class="meta">CWRU CHIPS</p>
+                <p class="meta"><em>08/2025 - Present</em></p>
+                <p class="desc">CWRU CHIPS is an organization focused on designing and building affordable semiconductor machinery. Students learn about the semiconductor manufacturing process and get hands-on experience through projects.</p>
+              </div>
+            </article>
+
+            <article class="entry" id="misc-coursework" data-cat="coursework">
+              <div class="entry-body">
+                <h2 class="entry-title">Coursework</h2>
+                  <p class="semester">Spring 2027</p>
+                  <ul class="courses">
+                    <li>ECSE 233: Introduction to Data Structures</li>
+                    <li>ECSE 317: Computer Design - FPGAs</li>
+                    <li>ECSE 386: Quantum Computing, Information, and Devices</li>
+                    <li>ECSE 395: Junior Engineering Design Seminar</li>
+                    <li>WRIT 213: Introduction to Technical Communication</li>
+                  </ul>
+                  <p class="semester">Fall 2026</p>
+                  <ul class="courses">
+                    <li>CSDS 236: The C/C++ Programming Language</li>
+                    <li>ECSE 301: Digital Logic Laboratory</li>
+                    <li>ECSE 302: Discrete Mathematics</li>
+                    <li>ECSE 318: VLSI/CAD</li>
+                    <li>ECSE 600: Next-Generation Computing: Low Power Design and Alternative Paradigms</li>
+                    <li>ENGR 399: Impact of Engineering on Society</li>
+                  </ul>
+                  <p class="semester">Spring 2026</p>
+                  <ul class="courses">
+                    <li>ECSE 245: Electronic Circuits</li>
+                    <li>ECSE 309: Electromagnetic Fields I</li>
+                    <li>ECSE 314: Computer Architecture</li>
+                    <li>ECSE 315: Digital Systems Design</li>
+                  </ul>
+                  <p class="semester">Fall 2025</p>
+                  <ul class="courses">
+                    <li>ECSE 132: Programming in Java</li>
+                    <li>ECSE 281: Logic Design and Computer Organization</li>
+                    <li>ECSE 303: Embedded Systems Design and Laboratory</li>
+                    <li>ENGR 210: Introduction to Circuits and Instrumentation</li>
+                    <li>MATH 224: Elementary Differential Equations</li>
+                  </ul>
+                  <p class="semester">Spring 2025</p>
+                  <ul class="courses">
+                    <li>AIQS 100: Inquiry Seminar</li>
+                    <li>CHIN 102: Elementary Chinese II</li>
+                    <li>ENGR 130: Foundations of Engineering and Programming</li>
+                    <li>PSCL 230: Child Psychology</li>
+                    <li>STAT 312: Statistics for Engineering and Science</li>
+                  </ul>
+                  <p class="semester">Fall 2024</p>
+                  <ul class="courses">
+                    <li>CHIN 101: Elementary Chinese I</li>
+                    <li>ENGR 145: Chemistry of Materials</li>
+                    <li>MATH 223: Calculus for Science and Engineering III</li>
+                    <li>PHYS 122: General Physics II - Electricity and Magnetism</li>
+                  </ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="tab" id="project-detail">
+            <p class="back"><a href="#projects">&larr; Back to Projects</a></p>
+            <h1 class="page-title" id="detail-title"></h1>
+            <div id="detail-body"></div>
+          </section>
+        </main>
+      </div>
+    </div>
 
   <script>
     var TABS = ['about', 'projects', 'experience', 'misc'];
-    var filters = { projects: 'all', experience: 'all', misc: 'inv' };
+    var TITLES = { about: 'About', projects: 'Projects', experience: 'Experience', misc: 'Other' };
+    var CATS = {
+      'projects-rtl': { tab: 'projects', cat: 'rtl', label: 'RTL Design & Verification' },
+      'projects-embedded': { tab: 'projects', cat: 'embedded', label: 'Embedded' },
+      'projects-other': { tab: 'projects', cat: 'other', label: 'Other' },
+      'experience-industry': { tab: 'experience', cat: 'industry', label: 'Industry' },
+      'experience-teaching': { tab: 'experience', cat: 'teaching', label: 'Teaching' },
+      'experience-research': { tab: 'experience', cat: 'research', label: 'Research' },
+      'misc-involvement': { tab: 'misc', cat: 'involvement', label: 'Involvement' },
+      'misc-skills': { tab: 'misc', cat: 'skills', label: 'Skills' },
+      'misc-coursework': { tab: 'misc', cat: 'coursework', label: 'Coursework' }
+    };
 
-    function applyFilter(tab) {
-      var f = filters[tab];
-      var root = document.getElementById(tab);
-      var items = root.querySelectorAll('[data-cat]');
-      var shown = 0;
-      Array.prototype.forEach.call(items, function (el) {
-        // Only use a table row inside this tab; otherwise closest('tr') would find the page's outer layout row.
-        var tr = el.closest('tr');
-        var row = (tr && root.contains(tr) && tr !== root) ? tr : el;
-        var on = (f === 'all' || el.getAttribute('data-cat') === f);
-        row.style.display = on ? '' : 'none';
-        if (on) shown++;
-      });
-      var empty = root.querySelector('.empty');
-      if (!empty) {
-        empty = document.createElement('p');
-        empty.className = 'empty';
-        empty.textContent = 'Nothing here yet.';
-        root.appendChild(empty);
-      }
-      empty.style.display = (items.length && !shown) ? '' : 'none';
-      var links = document.querySelectorAll('#sub-' + tab + ' a');
-      Array.prototype.forEach.call(links, function (a) {
-        a.className = (a.getAttribute('data-filter') === f) ? 'active' : '';
-      });
+    function setOpen(item, open) {
+      item.classList.toggle('open', open);
+      var caret = item.querySelector('.caret');
+      if (caret) caret.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function setDrawer(open) {
+      document.body.classList.toggle('sidebar-open', open);
+      document.getElementById('menu-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
     function showTab() {
-      var hash = location.hash.slice(1);
-      var detail = hash.indexOf('project/') === 0 ? document.getElementById('project-' + hash.slice(8)) : null;
-      var id = detail ? 'detail' : hash;
-      if (TABS.indexOf(id) < 0 && id !== 'detail') id = 'about';
+      var id = location.hash.slice(1);
+      var cat = CATS[id] || null;
+      var slug = id.indexOf('project/') === 0 ? id.slice(8) : '';
+      var detail = null;
+      document.querySelectorAll('.entry[data-slug]').forEach(function (e) {
+        if (slug && e.dataset.slug === slug) detail = e;
+      });
+      var el = id && !cat && !detail ? document.getElementById(id) : null;
+      var tab = el ? (el.classList.contains('tab') ? el : el.closest('.tab')) : null;
+      var active = detail || slug ? 'projects' : (cat ? cat.tab : (tab ? tab.id : 'about'));
 
       TABS.forEach(function (t) {
-        document.getElementById(t).style.display = (t === id) ? '' : 'none';
-        document.getElementById('tab-' + t).style.fontWeight = (t === id || (id === 'detail' && t === 'projects')) ? '700' : '400';
-        var sub = document.getElementById('sub-' + t);
-        if (sub) sub.style.display = (t === id) ? '' : 'none';
+        var on = t === active;
+        var section = document.getElementById(t);
+        section.classList.toggle('active', on && !detail);
+        var link = document.getElementById('tab-' + t);
+        var row = link.closest('.menu-row');
+        if (row) row.classList.toggle('active', on && !cat);
+        else link.classList.toggle('active', on);
+        if (on) {
+          link.setAttribute('aria-current', cat ? 'false' : 'page');
+          var item = link.closest('.menu-item');
+          if (item) setOpen(item, true);
+        } else link.removeAttribute('aria-current');
+
+        var title = section.querySelector('.sr-only');
+        if (title) title.textContent = on && cat ? cat.label : TITLES[t];
+        var entries = section.querySelectorAll('.entry');
+        var shown = 0;
+        entries.forEach(function (e) {
+          var hide = on && cat && e.dataset.cat !== cat.cat;
+          e.hidden = !!hide;
+          if (!hide) shown++;
+        });
+        var empty = section.querySelector('.empty');
+        if (empty) empty.hidden = !(on && entries.length && shown === 0);
       });
-      Array.prototype.forEach.call(document.querySelectorAll('.detail'), function (d) {
-        d.style.display = (d === detail) ? '' : 'none';
+
+      document.querySelectorAll('.submenu a').forEach(function (a) {
+        var here = a.getAttribute('href') === '#' + id;
+        a.setAttribute('aria-current', here ? 'true' : 'false');
       });
-      if (filters[id]) applyFilter(id);
-      if (detail) window.scrollTo(0, 0);
+
+      var detailTitle = '';
+      var detailSection = document.getElementById('project-detail');
+      detailSection.classList.toggle('active', !!detail);
+      if (detail) {
+        detailTitle = detail.querySelector('.entry-title').textContent;
+        document.getElementById('detail-title').textContent = detailTitle;
+        var body = document.getElementById('detail-body');
+        body.innerHTML = '';
+        ['.meta', '.shot:not([hidden])', '.desc'].forEach(function (sel) {
+          var src = detail.querySelector(sel);
+          if (src) body.appendChild(src.cloneNode(true));
+        });
+      }
+
+      var crumbs = document.getElementById('crumbs');
+      crumbs.innerHTML = '';
+      var parts = ['JP', TITLES[active]];
+      if (cat) parts.push(cat.label);
+      if (detailTitle) parts.push(detailTitle);
+      parts.forEach(function (p, i) {
+        if (i) crumbs.appendChild(document.createTextNode('/'));
+        var span = document.createElement('span');
+        span.textContent = p;
+        if (i === parts.length - 1) span.className = 'here';
+        crumbs.appendChild(span);
+      });
+      document.title = (detailTitle || (cat ? cat.label : TITLES[active])) + ' | John Paul S. Magbitang';
+      setDrawer(false);
+      if (el && el !== tab) el.scrollIntoView();
+      else window.scrollTo(0, 0);
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.sub a'), function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var tab = a.parentNode.id.replace('sub-', '');
-        filters[tab] = a.getAttribute('data-filter');
-        applyFilter(tab);
+    document.querySelectorAll('.caret').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.menu-item');
+        setOpen(item, !item.classList.contains('open'));
       });
     });
-
+    var emailEl = document.getElementById('copy-email');
     function copyEmail(e) {
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      var text = 'johnpaul.magbitang@case.edu';
+      var text = emailEl.textContent.trim();
+      function done() {
+        var note = document.getElementById('copy-note');
+        note.textContent = 'Copied!';
+        setTimeout(function () { note.textContent = ''; }, 1500);
+      }
       function fallback() {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -626,18 +938,48 @@ h2 {
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch (err) {}
+        try { document.execCommand('copy'); done(); } catch (err) {}
         document.body.removeChild(ta);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(fallback);
+        navigator.clipboard.writeText(text).then(done, fallback);
       } else {
         fallback();
       }
     }
-    var emailEl = document.getElementById('copy-email');
     emailEl.addEventListener('click', copyEmail);
     emailEl.addEventListener('keydown', copyEmail);
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightbox-img');
+    function openLightbox(img) {
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.showModal();
+    }
+    document.querySelectorAll('.shot').forEach(function (img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge image: ' + img.alt);
+    });
+    document.addEventListener('click', function (e) {
+      var img = e.target.closest('.shot');
+      if (img) openLightbox(img);
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('shot')) {
+        e.preventDefault();
+        openLightbox(e.target);
+      }
+    });
+    lightbox.addEventListener('click', function () { lightbox.close(); });
+    document.getElementById('menu-toggle').addEventListener('click', function () {
+      setDrawer(!document.body.classList.contains('sidebar-open'));
+    });
+    document.querySelectorAll('.sidebar a').forEach(function (a) {
+      a.addEventListener('click', function () { setDrawer(false); });
+    });
+    document.getElementById('scrim').addEventListener('click', function () { setDrawer(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
 
     window.addEventListener('hashchange', showTab);
     showTab();
