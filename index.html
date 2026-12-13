@@ -26,6 +26,23 @@
     <meta name="twitter:image" content="https://john-paul-sm.github.io/images/og-image.png">
 
     <style>
+/* Source Serif 4 (SIL Open Font License), self-hosted */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/source-serif-4-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/source-serif-4-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* Notion-style design tokens: warm neutrals share one hue; blue is the link accent */
 :root {
   --hue: 48;
@@ -39,7 +56,7 @@
   --link: #0b6bcb;
   --ring: #2383e2;
   --radius: 6px;
-  --font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font: "Source Serif 4", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 * {
@@ -388,6 +405,13 @@ button:focus-visible {
 .copy-note {
   margin-left: 8px;
   color: var(--muted);
+}
+
+.group-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .entry-title a {
@@ -739,6 +763,7 @@ button:focus-visible {
           <section class="tab" id="misc">
             <h1 class="sr-only" id="misc-title">Other</h1>
             <p class="empty" hidden>Nothing here yet.</p>
+            <h2 class="group-title" data-cat="involvement">Involvement</h2>
             <article class="entry" id="misc-asicwru" data-cat="involvement">
               <img class="shot diagram" src="images/asicwru.png" width="320" height="240" alt="ASICWRU logo">
               <div class="entry-body">
@@ -882,6 +907,9 @@ button:focus-visible {
           var hide = on && cat && e.dataset.cat !== cat.cat;
           e.hidden = !!hide;
           if (!hide) shown++;
+        });
+        section.querySelectorAll('.group-title').forEach(function (g) {
+          g.hidden = !!(on && cat && g.dataset.cat !== cat.cat);
         });
         var empty = section.querySelector('.empty');
         if (empty) empty.hidden = !(on && entries.length && shown === 0);
