@@ -340,6 +340,14 @@ button:focus-visible {
   scroll-margin-top: 64px;
 }
 
+.entry.flush {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.entry.flush > .entry-body {
+  grid-column: 1;
+}
+
 .entry-body {
   grid-column: 2;
   min-width: 0;
@@ -637,6 +645,7 @@ button:focus-visible {
               <img class="shot" src="images/logic-dash.png" width="320" height="240" alt="Logic Dash title screen">
               <div class="entry-body">
                 <h2 class="entry-title"><a href="#project/logic-dash">Logic Dash</a></h2>
+                <p class="meta"><a href="https://github.com/john-paul-sm/fpga-gd">GitHub</a></p>
                 <p class="desc">A game inspired by Geometry Dash working on a PYNQ Z2 FPGA with HDMI support.</p>
               </div>
             </article>
@@ -698,7 +707,7 @@ button:focus-visible {
             <article class="entry" id="exp-research" data-cat="research">
               <div class="entry-body">
                 <h2 class="entry-title">Undergraduate Researcher</h2>
-                <p class="meta">Datta Research Group</p>
+                <p class="meta"><a href="https://datta-research-group.github.io">Datta Research Group</a></p>
                 <p class="meta"><em>11/2026 - Present</em></p>
                 <p class="desc">I'm working with Gourav Datta's research group on near-sensor computing.</p>
               </div>
@@ -744,13 +753,13 @@ button:focus-visible {
               <img class="shot diagram" src="images/cwru-chips.png" width="320" height="240" alt="CWRU CHIPS logo">
               <div class="entry-body">
                 <h2 class="entry-title">Treasurer</h2>
-                <p class="meta">CWRU CHIPS</p>
+                <p class="meta"><a href="https://cwruhackerfab.netlify.app">CWRU CHIPS</a></p>
                 <p class="meta"><em>08/2025 - Present</em></p>
                 <p class="desc">CWRU CHIPS is an organization focused on designing and building affordable semiconductor machinery. Students learn about the semiconductor manufacturing process and get hands-on experience through projects.</p>
               </div>
             </article>
 
-            <article class="entry" id="misc-coursework" data-cat="coursework">
+            <article class="entry flush" id="misc-coursework" data-cat="coursework">
               <div class="entry-body">
                 <h2 class="entry-title">Coursework</h2>
                   <p class="semester">Spring 2027</p>
