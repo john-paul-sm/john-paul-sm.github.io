@@ -680,8 +680,14 @@ button:focus-visible {
               <img class="shot" src="images/logic-dash.png" width="320" height="240" alt="Logic Dash title screen">
               <div class="entry-body">
                 <h2 class="entry-title"><a href="#project/logic-dash">Logic Dash</a></h2>
-                <p class="meta"><a href="https://github.com/john-paul-sm/fpga-gd">GitHub</a></p>
-                <p class="desc">A game inspired by Geometry Dash working on a PYNQ Z2 FPGA with HDMI support.</p>
+                <p class="meta"><a href="https://github.com/john-paul-sm/logic-dash">GitHub</a></p>
+                <p class="desc">A sidescrolling platformer in SystemVerilog for the PYNQ-Z2, with a routed SKY130 core.</p>
+                <div class="project-writeup" hidden>
+                  <p>Logic Dash is a sidescrolling platformer I built in SystemVerilog for the PYNQ-Z2 FPGA with HDMI output. I used to play Geometry Dash a lot when I was younger, so I figured a game you play with one button would be a fun way to learn how to put all of this together in hardware.</p>
+                  <p>In Classic mode you play a fixed level and switch between a cube, a ship, and a wave. Endless mode shuffles sections from that level and sometimes shifts the obstacles within a section. The game logic, collision checks, and video all run in the FPGA fabric.</p>
+                  <p>One thing I wanted to see was how much hardware I could save by sharing the level memory. I let the game borrow it from the renderer for three collision reads between frames. That brought the FPGA design from 1,940 LUTs down to 1,101 at that stage of the project.</p>
+                  <p>I also split out the FPGA-specific clock and HDMI hardware so I could take the game core through place and route with OpenLane and SKY130. The routed core passed timing and electrical checks across nine extracted corners with provisional I/O budgets. Testing HDMI and the buttons on the physical board is next.</p>
+                </div>
               </div>
             </article>
 
@@ -943,9 +949,14 @@ button:focus-visible {
         document.getElementById('detail-title').textContent = detailTitle;
         var body = document.getElementById('detail-body');
         body.innerHTML = '';
-        ['.meta', '.shot:not([hidden])', '.desc'].forEach(function (sel) {
+        var writeup = detail.querySelector('.project-writeup');
+          ['.meta', '.shot:not([hidden])', writeup ? '.project-writeup' : '.desc'].forEach(function (sel) {
           var src = detail.querySelector(sel);
-          if (src) body.appendChild(src.cloneNode(true));
+          if (src) {
+              var copy = src.cloneNode(true);
+              copy.removeAttribute('hidden');
+              body.appendChild(copy);
+            }
         });
       }
 
